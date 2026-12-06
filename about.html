@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — REMaura</title>
+<style>
+  :root {
+    --cream: #F2E8D8;
+    --cream-warm: #EEDFC7;
+    --cream-line: #E4D6BC;
+    --navy: #0D1B2A;
+    --navy-deep: #08111C;
+    --navy-soft: #1B3A5C;
+    --ink: #2A2118;
+    --ink-soft: rgba(42,33,24,0.62);
+    --blue-accent: #3E76A8;
+    --orange-accent: #D97B3F;
+  }
+
+  ::selection { background: var(--blue-accent); color: var(--cream); }
+  ::-moz-selection { background: var(--blue-accent); color: var(--cream); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      radial-gradient(ellipse 1200px 600px at 50% -8%, rgba(62,118,168,0.16) 0%, rgba(62,118,168,0) 60%),
+      var(--cream);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* faint dot pattern texture */
+  .dot-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1300px;
+    background-image: radial-gradient(circle, rgba(13,27,42,0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 85%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 85%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAVBAR */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 48px;
+    background: var(--cream);
+    position: relative;
+    z-index: 2;
+  }
+
+  nav::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(60%, 640px);
+    height: 1px;
+    background: linear-gradient(90deg, rgba(62,118,168,0) 0%, rgba(62,118,168,0.45) 50%, rgba(62,118,168,0) 100%);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .logo svg { width: 34px; height: auto; }
+
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--ink);
+    opacity: 0.6;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active { opacity: 1; }
+
+  section {
+    padding: 0 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .inner { max-width: 1100px; margin: 0 auto; }
+
+  /* ===== HERO / INTRO ===== */
+  .about-hero {
+    padding-top: 64px;
+    padding-bottom: 88px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 18px;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(1.7rem, 4.2vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    white-space: nowrap;
+    margin: 0 auto 22px;
+    color: var(--navy);
+  }
+
+  .about-hero h1 .accent-word {
+    color: var(--blue-accent);
+  }
+
+  .about-hero .accent-underline {
+    width: 64px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(62,118,168,0) 0%, var(--blue-accent) 50%, rgba(62,118,168,0) 100%);
+    margin: 0 auto 24px;
+  }
+
+  .about-hero p {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 640px) {
+    .about-hero h1 { white-space: normal; }
+  }
+
+  /* ===== STORY ===== */
+  .story {
+    padding-top: 20px;
+    padding-bottom: 100px;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.4fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .story-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue-accent);
+    position: sticky;
+    top: 32px;
+  }
+
+  .story-label span {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    color: var(--navy);
+    margin-top: 10px;
+  }
+
+  .story-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink);
+    margin-bottom: 26px;
+  }
+
+  .story-text p:last-child { margin-bottom: 0; }
+
+  .story-divider {
+    height: 1px;
+    background: var(--cream-line);
+    margin: 56px 0;
+  }
+
+  /* ===== QUOTE ===== */
+  .quote-section {
+    padding: 0;
+    margin: 0 32px 100px;
+  }
+
+  .quote-panel {
+    background: linear-gradient(155deg, var(--navy-soft) 0%, var(--navy) 45%, var(--navy-deep) 100%);
+    border-radius: 32px;
+    padding: 80px 56px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .quote-panel::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 55%;
+    height: 70%;
+    background: radial-gradient(circle, rgba(120,170,220,0.28) 0%, rgba(120,170,220,0) 70%);
+  }
+
+  .quote-panel::after {
+    content: "";
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 55%;
+    height: 70%;
+    background: radial-gradient(circle, rgba(40,90,150,0.35) 0%, rgba(40,90,150,0) 70%);
+  }
+
+  .quote-mark {
+    position: relative;
+    z-index: 2;
+    font-size: 4rem;
+    line-height: 1;
+    color: rgba(242,232,216,0.35);
+    font-family: Georgia, serif;
+    margin-bottom: 8px;
+  }
+
+  .quote-panel blockquote {
+    position: relative;
+    z-index: 2;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--cream);
+    max-width: 780px;
+    margin: 0 auto 26px;
+    letter-spacing: -0.01em;
+  }
+
+  .quote-attr {
+    position: relative;
+    z-index: 2;
+    font-size: 0.95rem;
+    color: rgba(242,232,216,0.65);
+    font-weight: 500;
+  }
+
+  /* ===== MVV ===== */
+  .mvv {
+    padding-top: 70px;
+    padding-bottom: 110px;
+    position: relative;
+  }
+
+  .mvv::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(13,27,42,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(13,27,42,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 100% at 50% 40%, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 75%);
+    mask-image: radial-gradient(ellipse 80% 100% at 50% 40%, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 75%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .mvv .inner { position: relative; z-index: 1; }
+
+  .section-heading {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-heading .eyebrow { margin-bottom: 14px; }
+
+  .section-heading h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+  }
+
+  .mvv-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mvv-col {
+    padding: 0 36px;
+    border-left: 1px solid var(--cream-line);
+    position: relative;
+  }
+
+  .mvv-col:first-child { border-left: none; padding-left: 0; }
+  .mvv-col:last-child { padding-right: 0; }
+
+  .mvv-mark {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--blue-accent);
+    margin-bottom: 18px;
+  }
+
+  .mvv-rule {
+    width: 28px;
+    height: 2px;
+    background: var(--cream-line);
+    margin-bottom: 22px;
+    transition: width 0.35s ease, background 0.35s ease;
+  }
+
+  .mvv-col:hover .mvv-rule {
+    width: 56px;
+    background: var(--orange-accent);
+  }
+
+  .mvv-col h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+
+  .mvv-col p {
+    font-size: 0.96rem;
+    line-height: 1.72;
+    color: var(--ink-soft);
+  }
+
+  /* ===== TEAM ===== */
+  .team {
+    padding-bottom: 100px;
+  }
+
+  .team-list {
+    display: flex;
+    flex-direction: column;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  .team-row {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 36px;
+    padding: 38px 0;
+    border-bottom: 1px solid var(--cream-line);
+    position: relative;
+    transition: padding-left 0.3s ease;
+  }
+
+  .team-row:first-child { padding-top: 0; }
+  .team-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .team-row::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: 38px;
+    bottom: 38px;
+    width: 2px;
+    background: transparent;
+    transition: background 0.3s ease;
+  }
+
+  .team-row:hover::before { background: var(--orange-accent); }
+  .team-row:hover { padding-left: 8px; }
+
+  .avatar {
+    width: 92px;
+    height: 92px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, var(--navy-soft) 0%, var(--navy-deep) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .team-row-text h3 {
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+    transition: color 0.25s ease;
+  }
+
+  .team-row:hover .team-row-text h3 { color: var(--blue-accent); }
+
+  .team-role {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 14px;
+  }
+
+  .team-row-text p.bio {
+    font-size: 0.93rem;
+    line-height: 1.68;
+    color: var(--ink-soft);
+  }
+
+  .site-footer {
+    background: var(--navy-deep);
+    padding: 52px 48px 28px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(242,232,216,0.12);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .footer-logo svg { width: 28px; height: auto; color: var(--cream); }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(242,232,216,0.55);
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .footer-social,
+  .footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: rgba(242,232,216,0.75);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .footer-social svg { width: 18px; height: 18px; }
+
+  .footer-social:hover,
+  .footer-contact:hover { color: #7FB3E0; }
+
+  .footer-bottom {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-top: 20px;
+    font-size: 0.78rem;
+    color: rgba(242,232,216,0.4);
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 700px) {
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-right { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
+
+  @media (max-width: 850px) {
+    .story-grid { grid-template-columns: 1fr; gap: 24px; }
+    .story-label { position: static; }
+    .mvv-row { grid-template-columns: 1fr; gap: 36px; }
+    .mvv-col { border-left: none !important; border-top: 1px solid var(--cream-line); padding: 28px 0 0 !important; }
+    .mvv-col:first-child { border-top: none; padding-top: 0 !important; }
+    .quote-panel { padding: 56px 28px; }
+  }
+
+  @media (max-width: 700px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 0 24px; }
+    .quote-section { margin: 0 12px 72px; }
+  }
+</style>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+</head>
+<body>
+
+<div class="dot-field"></div>
+
+<nav>
+  <a href="remaura.html" class="logo">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 12C2 12 6 6 13 6C18 6 22 9 22 12C22 15 18 18 13 18C6 18 2 12 2 12Z" stroke="#0D1B2A" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M22 12L24 9V15L22 12Z" fill="#0D1B2A"/>
+      <circle cx="7.5" cy="11" r="1" fill="#0D1B2A"/>
+    </svg>
+    REMaura
+  </a>
+  <ul class="nav-links">
+    <li><a href="remaura.html">Home</a></li>
+    <li><a href="our-product.html">Our Product</a></li>
+    <li><a href="impact.html">Impact & Recognition</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="media.html">Media</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO / WHY -->
+<section class="about-hero">
+  <div class="inner">
+    <div class="eyebrow">Why REMaura</div>
+    <h1>A companion, <span class="accent-word">closely</span> tuned to you.</h1>
+    <div class="accent-underline"></div>
+    <p>As a company, we stand for inclusivity, accuracy, and improvement. We put detail and care into even the smallest details — from our logo, to our name, to our device. We hope you'll choose REMaura.</p>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-panel">
+    <div class="quote-mark">"</div>
+    <blockquote>Microsleep-related accidents shouldn't be inevitable — they should be preventable. That belief is the reason REMaura exists.</blockquote>
+    <div class="quote-attr">The REMaura Team</div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="inner">
+    <div class="story-grid">
+      <div class="story-label">Our Story<span>Where it began</span></div>
+      <div class="story-text">
+        <p>Our motivation stems from a personal challenge: one of our loved ones has narcolepsy (type I) and is allergic to modafinil, making standard treatments inaccessible. After her diagnosis, she experienced dangerous microsleeps — once falling asleep while driving, and losing her license as a result.</p>
+        <p>This deeply personal experience inspired us to create a safer, more effective solution for people like her.</p>
+      </div>
+    </div>
+
+    <div class="story-divider"></div>
+
+    <div class="story-grid">
+      <div class="story-label">Behind the Name<span>REMaura</span></div>
+      <div class="story-text">
+        <p>The name REMaura is inspired by the remora fish, known for its unique symbiotic relationship with other marine animals. By attaching itself to a host, the remora stays closely connected and adapts alongside it — reflecting how REMaura is essentially a companion, closely tuned to the user's physiological signs.</p>
+        <p>The name also draws from REM sleep, while "aura" represents an invisible layer of protection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION / VISION / VALUES -->
+<section class="mvv">
+  <div class="inner">
+    <div class="section-heading">
+      <div class="eyebrow">Mission, Vision, Values</div>
+      <h2>The heart of our company.</h2>
+    </div>
+    <div class="mvv-row">
+      <div class="mvv-col">
+        <div class="mvv-mark">01 — PURPOSE</div>
+        <div class="mvv-rule"></div>
+        <h3>Mission</h3>
+        <p>To protect people from the dangers of microsleeps by continuously monitoring physiological signals and providing intelligent, real-time intervention — empowering individuals with sleep disorders to live safer, more independent lives.</p>
+      </div>
+      <div class="mvv-col">
+        <div class="mvv-mark">02 — DIRECTION</div>
+        <div class="mvv-rule"></div>
+        <h3>Vision</h3>
+        <p>A future where intelligent, adaptive technology seamlessly protects humans from lapses in alertness — making microsleep-related accidents preventable rather than inevitable.</p>
+      </div>
+      <div class="mvv-col">
+        <div class="mvv-mark">03 — PRINCIPLE</div>
+        <div class="mvv-rule"></div>
+        <h3>Values</h3>
+        <p>Guided by safety, human-centered design, and scientific integrity — using ethical, responsible AI that respects privacy while delivering accurate, reliable protection through continuous learning and improvement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team">
+  <div class="inner">
+    <div class="section-heading">
+      <div class="eyebrow">Meet the Team</div>
+      <h2>The people behind REMaura.</h2>
+    </div>
+    <div class="team-list" id="teamGrid">
+      <div class="team-row" data-name="Harshika Thouti">
+        <div class="avatar"><img src="assets/website_harshika_dp.png" alt="Harshika Thouti"></div>
+        <div class="team-row-text">
+          <h3>Harshika Thouti</h3>
+          <div class="team-role">Co-Founder & Director of Business Strategy</div>
+          <p class="bio">A driven innovator with expertise in software development, data, and research, cultivated through hands-on experience in internships and tech programs. She contributed to scaling AI-powered tools and worked on tech projects that deliver real-world impact. Known for her creativity and problem-solving, Harshika excels at turning ideas into real-world solutions.</p>
+        </div>
+      </div>
+      <div class="team-row" data-name="Avni Loya">
+        <div class="avatar"><img src="assets/website_avni_dp.png" alt="Avni Loya"></div>
+        <div class="team-row-text">
+          <h3>Avni Loya</h3>
+          <div class="team-role">Co-Founder & Director of Medical Technology</div>
+          <p class="bio">Brings essential software, organizational, and presentation skills, honed through leadership developing a 501(c)(3) non-profit that choreographs Ramayana plays for children, and through recognition in Model UN and debate. She completed online courses through EdX, including CS50 from HarvardX, and drives consistent progress across REMaura's team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="remaura.html" class="footer-logo">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 12C2 12 6 6 13 6C18 6 22 9 22 12C22 15 18 18 13 18C6 18 2 12 2 12Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M22 12L24 9V15L22 12Z" fill="currentColor"/>
+          <circle cx="7.5" cy="11" r="1" fill="currentColor"/>
+        </svg>
+        REMaura
+      </a>
+      <p class="footer-tagline">Awareness you can wear.</p>
+    </div>
+    <div class="footer-right">
+      <a href="https://www.instagram.com/remau.ra/" target="_blank" rel="noopener noreferrer" class="footer-social">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="17.3" cy="6.7" r="1" fill="currentColor"/>
+        </svg>
+        @remau.ra
+      </a>
+      <a href="contact.html" class="footer-contact">Contact Us →</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 REMaura. All rights reserved.</div>
+</footer>
+
+<script>
+  // Randomize team member order on every page load
+  (function shuffleTeam() {
+    const grid = document.getElementById('teamGrid');
+    const cards = Array.from(grid.children);
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    cards.forEach(card => grid.appendChild(card));
+  })();
+</script>
+
+</body>
+</html>

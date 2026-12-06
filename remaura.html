@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REMaura — Awareness You Can Wear</title>
+<style>
+:root{
+  --cream:#F2E8D8;--cream-warm:#EEDFC7;--cream-line:#E4D6BC;
+  --navy:#0D1B2A;--navy-deep:#08111C;--navy-soft:#1B3A5C;
+  --ink:#2A2118;--ink-soft:rgba(42,33,24,.62);
+  --blue:#3E76A8;--aqua:#3D8B9A;--water:#185B78;--deep:#0D2F4A;
+  --white:#F6F5EF;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);overflow-x:hidden}
+a{color:inherit}
+nav{height:88px;display:flex;align-items:center;justify-content:space-between;padding:28px 48px;background:var(--cream);position:relative;z-index:20}
+nav::after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:min(60%,640px);height:1px;background:linear-gradient(90deg,transparent,rgba(62,118,168,.45),transparent)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.15rem;letter-spacing:.02em;color:var(--navy);text-decoration:none}.logo svg{width:34px}
+.nav-links{display:flex;gap:26px;list-style:none}.nav-links a{font-size:.85rem;font-weight:500;color:var(--ink);opacity:.6;text-decoration:none;transition:opacity .2s,transform .2s}.nav-links a:hover,.nav-links a.active{opacity:1}.nav-links a:hover{transform:translateY(-1px)}
+
+/* HERO */
+.hero-shell{height:calc(100vh - 88px);min-height:620px;padding:18px 48px 38px;display:flex}
+.hero-card{position:relative;flex:1;min-height:0;border-radius:34px;overflow:hidden;background:#123F64;box-shadow:0 20px 60px rgba(13,27,42,.12),inset 0 0 0 3px rgba(13,27,42,.42);isolation:isolate}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#173A5B 0%,#255776 34%,#327A90 54%,#2D7188 64%,#225D76 72%,#184B67 82%,#123852 91%,#0D1B2A 100%);z-index:0}.sky::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 42%,rgba(13,27,42,.18) 78%,rgba(13,27,42,.42) 100%),radial-gradient(ellipse at 70% 30%,rgba(95,181,185,.16),transparent 30%),radial-gradient(ellipse at 42% 62%,rgba(72,154,171,.12),transparent 34%),linear-gradient(115deg,rgba(255,255,255,.035),transparent 42%)}.sky::after{content:"";position:absolute;width:46vw;height:15vw;right:-8vw;top:9%;background:rgba(96,190,191,.07);filter:blur(38px);border-radius:50%}
+.horizon{position:absolute;left:0;right:0;top:54%;height:18%;z-index:1;background:linear-gradient(180deg,rgba(67,148,164,.13),rgba(43,119,142,.11) 48%,rgba(25,76,103,.10) 78%,transparent 100%);mix-blend-mode:screen}.horizon::before{content:"";position:absolute;left:-5%;right:-5%;top:-6px;height:72px;background:linear-gradient(180deg,rgba(104,184,188,.18),rgba(70,145,163,.10) 48%,rgba(24,75,101,.06) 100%);clip-path:polygon(0 58%,8% 43%,17% 57%,28% 39%,39% 55%,50% 41%,61% 57%,73% 42%,84% 55%,93% 43%,100% 56%,100% 100%,0 100%);filter:blur(7px);opacity:.8}
+.ocean{position:absolute;left:0;right:0;bottom:0;top:57%;z-index:2;background:linear-gradient(180deg,rgba(45,126,150,.42) 0%,#2A6F87 13%,#205C75 34%,#194E68 52%,#16445F 67%,#123752 82%,#0D1B2A 100%);overflow:hidden;mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,#000 10%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.15) 0%,#000 10%)}.ocean::before{content:"";position:absolute;left:-5%;right:-5%;top:-7%;height:25%;background:rgba(91,178,181,.24);clip-path:polygon(0 54%,7% 38%,14% 54%,21% 32%,28% 53%,36% 35%,44% 56%,52% 30%,60% 51%,68% 34%,76% 55%,84% 31%,92% 51%,100% 35%,100% 100%,0 100%);filter:blur(1px)}
+.wave{position:absolute;left:-5%;width:110%;height:26%;border-radius:50% 50% 0 0/55% 55% 0 0;transform:rotate(-1.5deg);border-top:2px solid rgba(118,201,201,.28)}.wave.one{top:10%;opacity:.55}.wave.two{top:27%;opacity:.34;transform:rotate(1deg)}.wave.three{top:47%;opacity:.22;transform:rotate(-.5deg)}.water-shimmer{position:absolute;inset:0;background:repeating-linear-gradient(177deg,transparent 0 20px,rgba(123,193,194,.055) 21px,transparent 23px 45px);opacity:.6}.water-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,27,42,.30),transparent 22%,transparent 78%,rgba(13,27,42,.30)),linear-gradient(180deg,transparent 58%,rgba(13,27,42,.08) 72%,rgba(13,27,42,.32) 100%)}
+
+.hero-atmo{position:absolute;right:3%;top:13%;width:43%;height:43%;pointer-events:none;z-index:5;overflow:visible}.atmo-glow{position:absolute;right:8%;top:12%;width:58%;height:58%;border-radius:50%;background:radial-gradient(circle,rgba(126,205,205,.13),rgba(126,205,205,0) 68%);filter:blur(3px);animation:atmoBreath 6s ease-in-out infinite}.atmo-wave{position:absolute;right:0;width:92%;height:32%;border-top:1.5px solid rgba(197,228,227,.20);border-radius:50%;transform-origin:right center}.atmo-wave-a{top:48%;transform:rotate(-7deg);animation:waveDrift 10s ease-in-out infinite}.atmo-wave-b{top:57%;width:76%;opacity:.45;transform:rotate(5deg);animation:waveDrift 13s ease-in-out infinite reverse}.atmo-speck{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(197,228,227,.55);box-shadow:0 0 14px rgba(197,228,227,.25);animation:floatSpeck 5s ease-in-out infinite}.atmo-speck-a{right:25%;top:28%;animation-delay:-1s}.atmo-speck-b{right:13%;top:42%;animation-delay:-3s}.atmo-speck-c{right:39%;top:38%;width:3px;height:3px;animation-delay:-2s}@keyframes atmoBreath{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.05);opacity:1}}@keyframes waveDrift{0%,100%{transform:translateX(0) rotate(-7deg)}50%{transform:translateX(-14px) rotate(-4deg)}}@keyframes floatSpeck{0%,100%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-10px);opacity:.8}}
+.starfield{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.hero-copy{position:absolute;z-index:5;left:8%;top:9%;width:54%;color:white;text-align:left}.hero-line{font-size:clamp(1.45rem,2.5vw,2.65rem);line-height:1.12;letter-spacing:-.035em;font-weight:500;color:rgba(240,248,248,.93);max-width:650px;text-shadow:0 2px 18px rgba(8,17,28,.14)}
+.brand-lockup{position:absolute;z-index:6;left:8%;top:53%;transform:translateY(-50%);width:72%;text-align:left;color:#C5E4E3;text-shadow:0 3px 25px rgba(8,17,28,.24)}.brand-name{font-size:clamp(4.8rem,10vw,9.5rem);font-weight:600;letter-spacing:-.075em;line-height:.82}.tagline{margin-top:18px;font-size:clamp(.9rem,1.35vw,1.2rem);letter-spacing:.08em;text-transform:uppercase;color:rgba(218,240,239,.84);font-weight:500}.scroll-cue{position:absolute;z-index:7;right:32px;bottom:28px;display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}.scroll-cue::after{content:"";width:1px;height:46px;background:rgba(255,255,255,.45);animation:drift 1.8s ease-in-out infinite}@keyframes drift{0%,100%{transform:scaleY(.55);transform-origin:top;opacity:.35}50%{transform:scaleY(1);transform-origin:top;opacity:.9}}
+
+/* SHARED */
+.section{padding:120px 8vw;position:relative}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:18px}.section-title{font-size:clamp(2.7rem,5.5vw,6rem);line-height:.93;letter-spacing:-.065em;color:var(--navy);font-weight:650}.section-intro{font-size:1.08rem;line-height:1.7;color:var(--ink-soft);max-width:650px}.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:none}
+
+/* PROBLEM */
+.problem{background:var(--cream);overflow:hidden}.problem-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center}.problem-copy .section-title{max-width:720px;margin-bottom:30px}.problem-copy .section-intro{max-width:600px}.problem-stat{margin-top:42px;display:flex;align-items:flex-end;gap:18px}.stat-number{font-size:clamp(4.8rem,9vw,8.5rem);line-height:.8;letter-spacing:-.08em;color:var(--navy);font-weight:650}.stat-label{max-width:210px;font-size:.82rem;line-height:1.45;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);padding-bottom:4px}
+.problem-visual{position:relative;min-height:520px}.sleep-window{position:absolute;inset:25px 0 25px 20px;background:var(--navy);border-radius:32px;padding:34px;overflow:hidden;box-shadow:0 30px 70px rgba(13,27,42,.16)}.sleep-window::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-190px;top:-190px;background:radial-gradient(circle,rgba(61,139,154,.34),transparent 68%)}.visual-label{color:rgba(242,232,216,.55);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase}.signal{position:absolute;left:34px;right:34px;top:50%;height:2px;background:rgba(242,232,216,.13)}.signal svg{width:100%;height:180px;position:absolute;top:-90px;overflow:visible}.signal-path{fill:none;stroke:#69B7BC;stroke-width:4;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:drawSignal 3.8s ease-in-out infinite}@keyframes drawSignal{0%{stroke-dashoffset:900}45%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-900}}.danger-zone{position:absolute;left:55%;top:22%;bottom:22%;width:1px;background:rgba(218,116,70,.7)}.danger-dot{position:absolute;left:calc(55% - 6px);top:50%;width:12px;height:12px;border-radius:50%;background:#DA7446;box-shadow:0 0 0 7px rgba(218,116,70,.12);animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 15px rgba(218,116,70,0)}}.signal-caption{position:absolute;bottom:32px;left:34px;right:34px;display:flex;justify-content:space-between;color:rgba(242,232,216,.55);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}.signal-caption strong{color:#DA7446;font-weight:600}
+
+/* PRODUCT BRIDGE */
+.bridge{background:var(--navy);color:var(--cream);overflow:hidden}.bridge .eyebrow{color:#69B7BC}.bridge .section-title{color:var(--cream);max-width:850px}.bridge-head{display:flex;justify-content:space-between;gap:60px;align-items:end;margin-bottom:65px}.bridge-head .section-intro{color:rgba(242,232,216,.62);max-width:390px}.learn-btn{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:15px 20px;border:1px solid rgba(242,232,216,.28);border-radius:999px;text-decoration:none;color:var(--cream);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,transform .3s,border-color .3s}.learn-btn span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#69B7BC;color:var(--navy);transition:transform .3s}.learn-btn:hover{background:rgba(242,232,216,.07);border-color:rgba(242,232,216,.5);transform:translateY(-2px)}.learn-btn:hover span{transform:translateX(4px)}
+.sensor-stage{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}.device-graphic{height:520px;position:relative;display:grid;place-items:center}.device-aura{position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,rgba(61,139,154,.28),transparent 66%);filter:blur(2px);animation:breathe 4s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.08);opacity:.75}}.watch{width:230px;height:285px;border-radius:54px;background:linear-gradient(145deg,#e9eee9,#aab8b9);border:10px solid #d5dfdc;box-shadow:0 28px 50px rgba(0,0,0,.3);position:relative;transform:rotate(-8deg);z-index:3}.watch::before,.watch::after{content:"";position:absolute;left:45px;right:45px;height:90px;background:#c4d2d0;z-index:-1}.watch::before{top:-92px;border-radius:35px 35px 12px 12px}.watch::after{bottom:-92px;border-radius:12px 12px 35px 35px}.watch-screen{position:absolute;inset:18px;border-radius:39px;background:linear-gradient(160deg,#0D1B2A,#174A67);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#C5E4E3}.watch-screen small{font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;opacity:.65}.watch-screen b{font-size:3.6rem;letter-spacing:-.08em;margin:8px 0}.watch-screen i{font-size:.65rem;font-style:normal;color:#69B7BC}.sensor-node{position:absolute;width:72px;height:72px;border-radius:50%;border:1px solid rgba(197,228,227,.35);background:rgba(13,27,42,.9);display:grid;place-items:center;color:#69B7BC;font-size:.55rem;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.22);z-index:5}.sensor-node.one{top:18%;left:20%}.sensor-node.two{top:62%;left:10%}.sensor-node.three{top:22%;right:10%}.sensor-node.four{bottom:12%;right:19%}.orbit{position:absolute;border:1px solid rgba(105,183,188,.18);border-radius:50%;width:470px;height:300px;transform:rotate(-18deg);animation:orbit 10s linear infinite}@keyframes orbit{to{transform:rotate(342deg)}}
+.product-points{display:grid;gap:20px}.point{padding:22px 0;border-top:1px solid rgba(242,232,216,.14);display:grid;grid-template-columns:45px 1fr;gap:20px;transition:transform .3s}.point:hover{transform:translateX(8px)}.point-index{font-size:.65rem;color:#69B7BC;letter-spacing:.1em;padding-top:4px}.point h3{font-size:1.15rem;font-weight:500;margin-bottom:7px;color:var(--cream)}.point p{font-size:.88rem;line-height:1.6;color:rgba(242,232,216,.56)}
+
+/* VALIDATION */
+.validation{background:var(--cream-warm)}.validation-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:9vw;align-items:start}.validation-copy .section-title{max-width:520px;margin-bottom:28px}.validation-copy p{color:var(--ink-soft);line-height:1.7;max-width:470px}.validation-cards{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--cream-line)}.validation-card{background:var(--cream);min-height:230px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;transition:background .35s,transform .35s}.validation-card:hover{background:#F7EFE3;transform:translateY(-5px)}.validation-card .big{font-size:clamp(3.4rem,6vw,5.5rem);line-height:.8;letter-spacing:-.08em;color:var(--navy);font-weight:650}.validation-card .small{font-size:.78rem;line-height:1.5;color:var(--ink-soft);max-width:250px}.validation-card.accent{background:var(--navy);color:var(--cream)}.validation-card.accent .big{color:#C5E4E3}.validation-card.accent .small{color:rgba(242,232,216,.58)}
+
+/* FINAL CTA */
+.cta{padding:150px 8vw 120px;background:var(--cream);text-align:center;position:relative;overflow:hidden}.cta::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;left:50%;top:30%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(61,139,154,.14),transparent 68%);pointer-events:none}.cta .section-title{position:relative;max-width:950px;margin:0 auto}.cta p{position:relative;margin:25px auto 0;max-width:580px;color:var(--ink-soft);line-height:1.7}.cta .learn-btn{position:relative;margin-top:36px;background:var(--navy);color:var(--cream);border-color:var(--navy)}.cta .learn-btn:hover{background:#172A3C}.cta .learn-btn span{background:#69B7BC}
+footer{background:var(--navy);color:var(--cream);padding:38px 8vw;display:flex;justify-content:space-between;align-items:center;gap:30px}.footer-brand{font-size:1rem;font-weight:600}.footer-note{font-size:.7rem;color:rgba(242,232,216,.48);letter-spacing:.04em}.footer-links{display:flex;gap:22px}.footer-links a{font-size:.72rem;color:rgba(242,232,216,.65);text-decoration:none}.footer-links a:hover{color:var(--cream)}
+
+@media(max-width:900px){nav{padding:22px 28px;height:78px}.hero-shell{height:calc(100vh - 78px);padding:14px 28px 28px}.nav-links{gap:16px}.problem-grid,.sensor-stage,.validation-grid{grid-template-columns:1fr}.problem-visual{min-height:440px}.bridge-head{display:block}.bridge-head .section-intro{margin-top:24px}.device-graphic{order:-1}.validation-cards{margin-top:40px}}
+@media(max-width:700px){nav{height:70px;padding:20px 22px}.nav-links{display:none}.hero-shell{height:calc(100vh - 70px);min-height:600px;padding:10px 14px 18px}.hero-card{border-radius:25px}
+.hero-atmo{position:absolute;right:3%;top:13%;width:43%;height:43%;pointer-events:none;z-index:5;overflow:visible}.atmo-glow{position:absolute;right:8%;top:12%;width:58%;height:58%;border-radius:50%;background:radial-gradient(circle,rgba(126,205,205,.13),rgba(126,205,205,0) 68%);filter:blur(3px);animation:atmoBreath 6s ease-in-out infinite}.atmo-wave{position:absolute;right:0;width:92%;height:32%;border-top:1.5px solid rgba(197,228,227,.20);border-radius:50%;transform-origin:right center}.atmo-wave-a{top:48%;transform:rotate(-7deg);animation:waveDrift 10s ease-in-out infinite}.atmo-wave-b{top:57%;width:76%;opacity:.45;transform:rotate(5deg);animation:waveDrift 13s ease-in-out infinite reverse}.atmo-speck{position:absolute;width:5px;height:5px;border-radius:50%;background:rgba(197,228,227,.55);box-shadow:0 0 14px rgba(197,228,227,.25);animation:floatSpeck 5s ease-in-out infinite}.atmo-speck-a{right:25%;top:28%;animation-delay:-1s}.atmo-speck-b{right:13%;top:42%;animation-delay:-3s}.atmo-speck-c{right:39%;top:38%;width:3px;height:3px;animation-delay:-2s}@keyframes atmoBreath{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.05);opacity:1}}@keyframes waveDrift{0%,100%{transform:translateX(0) rotate(-7deg)}50%{transform:translateX(-14px) rotate(-4deg)}}@keyframes floatSpeck{0%,100%{transform:translateY(4px);opacity:.35}50%{transform:translateY(-10px);opacity:.8}}
+.hero-copy{left:7%;top:7%;width:82%}.hero-line{font-size:1.45rem}.brand-lockup{left:7%;top:51%;width:84%}.brand-name{font-size:clamp(4rem,20vw,7rem)}.tagline{font-size:.72rem;margin-top:16px;letter-spacing:.06em}.scroll-cue{right:17px;bottom:18px}.ocean{top:57%}.horizon{top:54%}.section{padding:88px 7vw}.section-title{font-size:clamp(2.7rem,12vw,4.5rem)}.problem-visual{min-height:390px}.sleep-window{inset:0;padding:25px}.sensor-stage{gap:30px}.device-graphic{height:430px}.watch{transform:scale(.8) rotate(-8deg)}.sensor-node{transform:scale(.82)}.orbit{transform:rotate(-18deg) scale(.78)}.validation-cards{grid-template-columns:1fr}.validation-card{min-height:190px}.cta{padding:105px 7vw 90px}footer{padding:32px 7vw;display:block}.footer-links{margin-top:18px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="remaura.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 12C2 12 6 6 13 6C18 6 22 9 22 12C22 15 18 18 13 18C6 18 2 12 2 12Z" stroke="#0D1B2A" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 12L24 9V15L22 12Z" fill="#0D1B2A"/><circle cx="7.5" cy="11" r="1" fill="#0D1B2A"/></svg>REMaura</a>
+  <ul class="nav-links"><li><a href="remaura.html" class="active">Home</a></li><li><a href="our-product.html">Our Product</a></li><li><a href="impact.html">Impact & Recognition</a></li><li><a href="research.html">Research</a></li><li><a href="about.html">About</a></li><li><a href="media.html">Media</a></li><li><a href="contact.html">Contact</a></li></ul>
+</nav>
+
+<main>
+<section class="hero-shell"><div class="hero-card" aria-label="REMaura introduction"><div class="sky"></div><canvas id="starfield" class="starfield" aria-hidden="true"></canvas><div class="horizon"></div><div class="ocean"><div class="wave one"></div><div class="wave two"></div><div class="wave three"></div><div class="water-shimmer"></div><div class="water-vignette"></div></div><div class="hero-copy"><div class="hero-line">Stay awake when it matters most.</div></div><div class="hero-atmo" aria-hidden="true"><div class="atmo-glow"></div><div class="atmo-wave atmo-wave-a"></div><div class="atmo-wave atmo-wave-b"></div><div class="atmo-speck atmo-speck-a"></div><div class="atmo-speck atmo-speck-b"></div><div class="atmo-speck atmo-speck-c"></div></div><div class="brand-lockup"><div class="brand-name">REMaura</div><div class="tagline">Awareness You Can Wear</div></div><div class="scroll-cue">Explore</div></div></section>
+
+<section class="section problem" id="problem"><div class="problem-grid"><div class="problem-copy reveal"><div class="eyebrow">The problem</div><h2 class="section-title">When sleep can interrupt life without warning.</h2><p class="section-intro">For people living with narcolepsy and sleep apnea, excessive daytime sleepiness can turn ordinary moments into risky ones. Microsleeps can arrive with little warning, making driving, working, studying, or simply staying present harder than it should be.</p><div class="problem-stat"><div class="stat-number" data-count="67.9">0</div><div class="stat-label">of survey respondents reported falling asleep in dangerous situations at least once a week.</div></div></div><div class="problem-visual reveal"><div class="sleep-window"><div class="visual-label">alertness · over time</div><div class="signal"><svg viewBox="0 0 900 180" preserveAspectRatio="none" aria-hidden="true"><path class="signal-path" d="M0 92 C70 88 100 94 150 87 S230 84 270 92 S330 112 370 104 S430 62 470 78 S520 104 565 99 S620 72 660 82 S715 114 760 100 S820 79 900 84"/></svg></div><div class="danger-zone"></div><div class="danger-dot"></div><div class="signal-caption"><span>steady alertness</span><strong>microsleep risk</strong></div></div></div></div></section>
+
+<section class="section bridge" id="product"><div class="bridge-head reveal"><div><div class="eyebrow">Our answer</div><h2 class="section-title">Awareness that doesn't wait until you're already asleep.</h2></div><div><p class="section-intro">REMaura is being built to recognize changes in your alertness and respond before a microsleep becomes a dangerous moment.</p><a class="learn-btn" href="our-product.html">Explore the product <span>→</span></a></div></div><div class="sensor-stage"><div class="device-graphic reveal"><div class="device-aura"></div><div class="orbit"></div><div class="sensor-node one">EEG</div><div class="sensor-node two">GSR</div><div class="sensor-node three">HR</div><div class="sensor-node four">motion</div><div class="watch"><div class="watch-screen"><small>alertness</small><b>84</b><i>steady</i></div></div></div><div class="product-points reveal"><div class="point"><div class="point-index">01</div><div><h3>Learn your baseline</h3><p>REMaura starts by learning what your awake state looks like instead of treating every person the same.</p></div></div><div class="point"><div class="point-index">02</div><div><h3>Combine signals</h3><p>Brain activity, skin conductance, heart rate, oxygen, and movement work together to create a fuller picture of alertness.</p></div></div><div class="point"><div class="point-index">03</div><div><h3>Step in early</h3><p>When your signals shift toward a microsleep, REMaura is designed to alert you before the moment fully takes over.</p></div></div></div></div></section>
+
+<section class="section validation"><div class="validation-grid"><div class="validation-copy reveal"><div class="eyebrow">Built with real people</div><h2 class="section-title">A problem this many people live with deserves better.</h2><p>Nearly 939 million people worldwide live with narcolepsy or sleep apnea, and treatments for excessive daytime sleepiness can cost more than $13,000 a year. REMaura is being built to address the gaps those numbers reveal.</p></div><div class="validation-cards reveal"><div class="validation-card"><div class="big">939M</div><div class="small">people worldwide live with narcolepsy or sleep apnea, conditions linked to dangerous sleepiness.</div></div><div class="validation-card accent"><div class="big">$13K+</div><div class="small">the annual cost of some excessive daytime sleepiness medications.</div></div><div class="validation-card"><div class="big">212</div><div class="small">survey responses helping us understand what people actually need from a tool like this.</div></div><div class="validation-card accent"><div class="big">94.1%</div><div class="small">of respondents said they would purchase REMaura based on the concept we presented.</div></div></div></div></section>
+
+<section class="cta"><div class="eyebrow reveal">See how it works</div><h2 class="section-title reveal">A calmer way to stay aware when it matters most.</h2><p class="reveal">Explore the technology, the signals behind it, and the system we're building around them.</p><a class="learn-btn reveal" href="our-product.html">Learn more about REMaura <span>→</span></a></section>
+</main>
+<footer><div><div class="footer-brand">REMaura</div><div class="footer-note">Awareness You Can Wear</div></div><div class="footer-links"><a href="our-product.html">Product</a><a href="impact.html">Impact</a><a href="research.html">Research</a><a href="media.html">Media</a><a href="contact.html">Contact</a></div></footer>
+<script>
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.16});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const stat=document.querySelector('.stat-number');let counted=false;const statObs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!counted){counted=true;const target=67.9;const start=performance.now();const duration=1300;function tick(now){const p=Math.min((now-start)/duration,1);const eased=1-Math.pow(1-p,3);stat.textContent=(target*eased).toFixed(1)+'%';if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);statObs.disconnect()}},{threshold:.5});statObs.observe(stat);
+const hero=document.querySelector('.hero-card');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;hero.style.setProperty('--mx',x);hero.style.setProperty('--my',y)});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)});
+
+/* HERO: twinkling stars, flowing ribbons, shooting stars */
+(()=>{
+const hero=document.querySelector('.hero-card'),cv=document.getElementById('starfield'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dpr=Math.min(devicePixelRatio||1,2);
+let W=0,H=0,stars=[],shoots=[],nextShoot=1.5,mx=0,my=0,tmx=0,tmy=0,run=true;
+
+function build(){
+  const r=hero.getBoundingClientRect();W=r.width;H=r.height;
+  cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(W*H/2200);stars=[];
+  for(let i=0;i<n;i++){
+    const right=Math.random()<.6;
+    stars.push({
+      x:right?W*(1-Math.pow(Math.random(),1.7)):Math.random()*W,
+      y:H*.62*Math.pow(Math.random(),.85),
+      r:Math.random()<.08?1.6+Math.random()*1.2:.4+Math.random()*1.1,
+      sp:.6+Math.random()*2.4,ph:Math.random()*6.28,
+      depth:.2+Math.random()*.8,
+      c:Math.random()<.25?'255,226,190':Math.random()<.5?'170,225,235':'225,242,245'
+    });
+  }
+}
+
+function ribbon(t,k,col){
+  const x0=W*.38,steps=40;
+  const baseY=H*(.24+k*.13)+my*14*(k+1);
+  const g=cx.createLinearGradient(x0,0,W,0);
+  g.addColorStop(0,'rgba('+col+',0)');g.addColorStop(.45,'rgba('+col+',.5)');g.addColorStop(1,'rgba('+col+',0)');
+  cx.beginPath();
+  for(let i=0;i<=steps;i++){
+    const u=i/steps,x=x0+(W-x0)*u;
+    const y=baseY+Math.sin(u*5+t*.55+k*1.7)*H*.045+Math.sin(u*9-t*.8+k)*H*.02+u*H*.1+mx*10*(k+1)*u;
+    i?cx.lineTo(x,y):cx.moveTo(x,y);
+  }
+  cx.strokeStyle=g;cx.lineWidth=2.2-k*.4;cx.globalAlpha=.55-k*.1;
+  cx.shadowColor='rgba('+col+',.9)';cx.shadowBlur=18;cx.stroke();
+  cx.shadowBlur=0;cx.globalAlpha=1;
+}
+
+function shoot(){
+  const a=2.55+Math.random()*.35;
+  shoots.push({x:W*(.55+Math.random()*.45),y:H*(.02+Math.random()*.2),vx:Math.cos(a)*(520+Math.random()*260),vy:Math.sin(a)*(520+Math.random()*260),life:0,max:.9+Math.random()*.5});
+}
+
+let last=performance.now(),T=0;
+function frame(now){
+  if(!run){return}
+  const dt=Math.min((now-last)/1000,.05);last=now;T+=dt;
+  mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;
+  cx.clearRect(0,0,W,H);
+  cx.globalCompositeOperation='lighter';
+
+  ribbon(T,0,'126,214,214');ribbon(T,1,'110,170,235');ribbon(T,2,'150,230,200');
+
+  for(const s of stars){
+    const tw=.5+.5*Math.sin(T*s.sp+s.ph);
+    const fade=Math.max(0,Math.min(1,(H*.6-s.y)/(H*.18)));
+    const a=(.15+.85*tw*tw)*fade;
+    const px=s.x+mx*18*s.depth,py=s.y+my*12*s.depth;
+    cx.fillStyle='rgba('+s.c+','+a.toFixed(3)+')';
+    cx.beginPath();cx.arc(px,py,s.r*(.75+.35*tw),0,6.28);cx.fill();
+    if(s.r>1.5){
+      cx.strokeStyle='rgba('+s.c+','+(a*.7).toFixed(3)+')';cx.lineWidth=.7;
+      const L=s.r*4*tw;cx.beginPath();cx.moveTo(px-L,py);cx.lineTo(px+L,py);cx.moveTo(px,py-L);cx.lineTo(px,py+L);cx.stroke();
+    }
+  }
+
+  nextShoot-=dt;if(nextShoot<=0){shoot();nextShoot=3+Math.random()*4}
+  for(let i=shoots.length-1;i>=0;i--){
+    const s=shoots[i];s.life+=dt;s.x+=s.vx*dt;s.y+=s.vy*dt;
+    const p=s.life/s.max;if(p>=1){shoots.splice(i,1);continue}
+    const al=Math.sin(p*Math.PI),tx=s.x-s.vx*.12,ty=s.y-s.vy*.12;
+    const g=cx.createLinearGradient(s.x,s.y,tx,ty);
+    g.addColorStop(0,'rgba(235,250,250,'+al+')');g.addColorStop(1,'rgba(235,250,250,0)');
+    cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(tx,ty);cx.stroke();
+  }
+  cx.globalCompositeOperation='source-over';
+  if(!reduce)requestAnimationFrame(frame);
+}
+
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tmx=(e.clientX-r.left)/r.width-.5;tmy=(e.clientY-r.top)/r.height-.5});
+hero.addEventListener('pointerleave',()=>{tmx=0;tmy=0});
+new ResizeObserver(build).observe(hero);
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run&&!reduce){run=true;last=performance.now();requestAnimationFrame(frame)}run=v||reduce}).observe(hero);
+build();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

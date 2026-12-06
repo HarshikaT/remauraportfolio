@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <link rel="icon" type="image/png" href="assets/logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REMaura — Our Product</title>
+<style>
+:root{--cream:#F2E8D8;--cream-warm:#EEDFC7;--cream-line:#E4D6BC;--navy:#0D1B2A;--navy-deep:#08111C;--navy-soft:#1B3A5C;--blue:#3E76A8;--aqua:#3D8B9A;--teal:#69B7BC;--water:#185B78;--ink:#2A2118;--ink-soft:rgba(42,33,24,.62);--white:#F6F5EF}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{background:var(--cream);color:var(--ink);font-family:'Helvetica Neue',Arial,sans-serif;overflow-x:hidden}a{color:inherit}nav{height:88px;display:flex;align-items:center;justify-content:space-between;padding:28px 48px;background:var(--cream);position:sticky;top:0;z-index:30}nav:after{content:"";position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:min(60%,640px);height:1px;background:linear-gradient(90deg,transparent,rgba(62,118,168,.45),transparent)}.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-size:1.15rem;letter-spacing:.02em;color:var(--navy);text-decoration:none}.logo svg{width:34px}.nav-links{display:flex;gap:26px;list-style:none}.nav-links a{font-size:.85rem;font-weight:500;color:var(--ink);opacity:.6;text-decoration:none;transition:opacity .2s,transform .2s}.nav-links a:hover,.nav-links a.active{opacity:1}.nav-links a:hover{transform:translateY(-1px)}
+.section{padding:120px 8vw;position:relative}.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:700;margin-bottom:18px}.section-title{font-size:clamp(2.7rem,5.5vw,6rem);line-height:.93;letter-spacing:-.065em;color:var(--navy);font-weight:650}.section-intro{font-size:1.08rem;line-height:1.7;color:var(--ink-soft);max-width:680px}.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.reveal.visible{opacity:1;transform:none}
+/* DAY / NIGHT STORY */
+.product-top{min-height:0;padding:18px 48px 38px;position:relative}
+.daynight-story{position:relative;top:auto;height:calc(100vh - 144px);min-height:620px;border-radius:34px;overflow:hidden;background:#0B1722;box-shadow:0 24px 70px rgba(13,27,42,.12),inset 0 0 0 1px rgba(242,232,216,.12)}
+.daynight-scene{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#89B8D2 0%,#5E93AF 45%,#123C59 100%)}
+.daynight-video{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;opacity:0;transform:scale(1.025);transition:opacity 1.35s cubic-bezier(.22,1,.36,1),transform 2s cubic-bezier(.22,1,.36,1);filter:saturate(.84) contrast(.95)}
+.daynight-video.day-video{opacity:1}
+.daynight-story.night .day-video{opacity:0}
+.daynight-video.night-video{opacity:0}
+.daynight-story.night .night-video{opacity:1}
+.day-fallback,.night-fallback{position:absolute;inset:0;transition:opacity 1.2s ease;pointer-events:none}
+.day-fallback{background:radial-gradient(circle at 72% 18%,rgba(255,240,195,.5),transparent 18%),linear-gradient(180deg,#86B4CB 0%,#4F839F 43%,#174763 68%,#0A253B 100%)}
+.night-fallback{opacity:0;background:radial-gradient(circle at 76% 18%,rgba(194,215,255,.22),transparent 12%),radial-gradient(circle at 20% 30%,rgba(73,132,164,.22),transparent 24%),linear-gradient(180deg,#101C32 0%,#132B43 46%,#071522 100%)}
+.daynight-story.night .day-fallback{opacity:0}
+.daynight-story.night .night-fallback{opacity:1}
+.daynight-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,16,26,.34),transparent 45%,rgba(5,16,26,.14)),linear-gradient(180deg,rgba(255,255,255,.08),transparent 36%,rgba(5,16,26,.34));mix-blend-mode:multiply}
+.scene-glow{position:absolute;width:45vw;height:45vw;max-width:620px;max-height:620px;border-radius:50%;right:-10%;top:-20%;background:radial-gradient(circle,rgba(146,218,222,.22),transparent 66%);filter:blur(8px);animation:sceneDrift 9s ease-in-out infinite alternate}
+.night .scene-glow{background:radial-gradient(circle,rgba(87,153,190,.18),transparent 66%)}
+@keyframes sceneDrift{to{transform:translate3d(-8%,12%,0) scale(1.08)}}
+.scene-grain{position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:soft-light;pointer-events:none}
+.scene-content{position:absolute;inset:0;z-index:3;display:flex;align-items:flex-start;justify-content:flex-start;padding:clamp(46px,7vw,100px);color:#fff}
+.scene-copy{max-width:760px;transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s ease}
+.scene-kicker{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);margin-bottom:20px}
+.scene-title{font-size:clamp(3.6rem,7.8vw,8.5rem);line-height:.84;letter-spacing:-.075em;font-weight:500;max-width:850px;text-shadow:0 3px 28px rgba(0,0,0,.16)}
+.scene-title em{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.055em}
+.scene-body{font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.65;max-width:570px;margin-top:28px;color:rgba(255,255,255,.84);text-shadow:0 2px 16px rgba(0,0,0,.2)}
+.scene-panel{position:absolute;right:clamp(32px,7vw,100px);bottom:clamp(110px,13vh,150px);width:min(330px,30vw);padding:22px 24px;border:1px solid rgba(255,255,255,.18);background:rgba(7,20,31,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:22px;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.12);transition:opacity .7s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.scene-panel-label{font-size:.62rem;letter-spacing:.17em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px}
+.scene-panel strong{font-size:1.1rem;font-weight:500;line-height:1.25}
+.scene-panel p{font-size:.82rem;line-height:1.55;color:rgba(255,255,255,.68);margin-top:8px}
+.daynight-story.night .day-copy,.daynight-story:not(.night) .night-copy{opacity:0;transform:translateY(28px);pointer-events:none;position:absolute}
+.daynight-story.night .night-copy{opacity:1;transform:none}
+.daynight-story.night .day-panel,.daynight-story:not(.night) .night-panel{opacity:0;transform:translateY(20px);pointer-events:none}
+.daynight-story.night .night-panel{opacity:1;transform:none}
+.story-pill{position:absolute;z-index:10;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(7,20,31,.3);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 40px rgba(0,0,0,.16)}
+.story-toggle{border:0;background:transparent;color:rgba(255,255,255,.55);font:inherit;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:11px 18px;border-radius:999px;cursor:pointer;transition:color .35s ease,background .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+.story-toggle:hover{color:#fff;transform:translateY(-1px)}
+.story-toggle.active{color:#0D1B2A;background:rgba(255,255,255,.92);box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.story-progress{display:none;position:absolute;z-index:9;left:50%;bottom:84px;transform:translateX(-50%);width:170px;height:2px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.story-progress span{display:block;width:100%;height:100%;background:rgba(255,255,255,.85);border-radius:inherit;transform-origin:left;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.story-scroll-note{display:none;position:absolute;z-index:8;left:50%;top:30px;transform:translateX(-50%);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.58);white-space:nowrap;transition:opacity .4s ease}
+.daynight-story.night .story-scroll-note{opacity:.25}
+@media (max-width:900px){.product-top{padding:12px 24px 26px}.daynight-story{top:96px;height:calc(100vh - 122px);min-height:600px}.scene-content{padding:54px 34px}.scene-title{font-size:clamp(3.2rem,12vw,6rem)}.scene-body{max-width:470px}.scene-panel{left:34px;right:auto;bottom:105px;width:min(330px,calc(100% - 68px))}}
+@media (max-width:700px){.product-top{height:165vh;min-height:1050px}.daynight-story{top:78px;height:calc(100vh - 94px);min-height:600px;border-radius:25px}.scene-content{padding:44px 26px}.scene-title{font-size:clamp(3rem,16vw,5.2rem)}.scene-body{font-size:.95rem;margin-top:22px}.scene-panel{left:26px;bottom:94px;width:calc(100% - 52px);padding:17px 19px}.story-pill{bottom:25px}.story-progress{bottom:73px;width:130px}.story-scroll-note{top:22px;font-size:.56rem}}
+/* OVERVIEW */
+.overview{background:var(--cream)}.overview-grid{display:block}.overview-copy{max-width:1200px;margin:0 auto}.overview-copy .section-title{margin-bottom:30px;max-width:1120px}.overview-copy p{font-size:1.15rem;line-height:1.8;color:var(--ink-soft);max-width:1000px}.overview-art{display:none}.overview-art{height:440px;position:relative}.overview-ring{position:absolute;width:330px;height:330px;border:1px solid rgba(62,118,168,.35);border-radius:50%;right:5%;top:45px;animation:spin 22s linear infinite}.overview-ring:before,.overview-ring:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(61,139,154,.25)}.overview-ring:before{inset:35px}.overview-ring:after{inset:75px}@keyframes spin{to{transform:rotate(360deg)}}.overview-core{position:absolute;right:28%;top:135px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6AB8BE,#2C7187 48%,#0D1B2A 100%);box-shadow:0 0 70px rgba(61,139,154,.22)}.overview-pulse{position:absolute;inset:27px;border:1px solid rgba(242,232,216,.45);border-radius:50%;animation:corePulse 2.8s ease-in-out infinite}@keyframes corePulse{50%{transform:scale(1.18);opacity:.3}}.overview-label{position:absolute;right:3%;bottom:30px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+/* DEEPER LOOK */
+.deeper{position:relative;min-height:920px;padding:270px 7vw 130px;background:radial-gradient(circle at 50% 42%,rgba(61,139,154,.12),transparent 34%),linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);color:var(--cream);overflow:hidden;isolation:isolate}
+.deeper:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(105,183,188,.08),transparent 24%),radial-gradient(circle at 88% 72%,rgba(62,118,168,.09),transparent 28%);pointer-events:none}
+/* WATER TRANSITION (canvas ocean surface) */
+.water-transition{position:absolute;z-index:1;top:0;left:0;width:100%;height:220px;pointer-events:none;overflow:hidden;background:var(--cream);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 58%,transparent 100%)}
+.water-transition canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.deeper-head{position:relative;z-index:2;max-width:1120px;margin:0 auto 70px;text-align:center}.deeper-head .eyebrow{color:var(--teal)}.deeper-head h2{font-size:clamp(4rem,9vw,8.8rem);line-height:.82;letter-spacing:-.085em;font-weight:600}.deeper-head h2 em{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.065em}.deeper-head p{max-width:700px;margin:28px auto 0;color:rgba(242,232,216,.55);line-height:1.7;font-size:1rem}
+.tech-explorer{position:relative;z-index:2;max-width:1180px;min-height:570px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:30px;align-items:center}.tech-rail{display:flex;flex-direction:column;gap:18px}.tech-rail.right{align-items:flex-end}.tech-chip{width:min(280px,100%);padding:18px 20px;border:1px solid rgba(242,232,216,.13);border-radius:20px;background:rgba(242,232,216,.035);color:var(--cream);text-align:left;cursor:pointer;transition:transform .65s cubic-bezier(.16,1,.3,1),border-color .45s ease,background .45s ease,box-shadow .65s cubic-bezier(.16,1,.3,1)}.tech-chip:hover,.tech-chip.active{transform:translateY(-5px) scale(1.02);border-color:rgba(105,183,188,.58);background:rgba(105,183,188,.09);box-shadow:0 18px 45px rgba(0,0,0,.2)}.tech-chip .chip-index{display:block;font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;color:rgba(242,232,216,.38);margin-bottom:8px}.tech-chip strong{display:block;font-size:1.05rem;font-weight:500;letter-spacing:-.02em}.tech-chip span{display:block;margin-top:6px;font-size:.76rem;line-height:1.5;color:rgba(242,232,216,.46)}
+.tech-stage{position:relative;height:560px;display:grid;place-items:center;perspective:1200px}.tech-stage:before{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(105,183,188,.13);border-radius:50%;box-shadow:0 0 0 70px rgba(105,183,188,.035),0 0 0 145px rgba(105,183,188,.018);animation:orbitSlow 18s linear infinite}.tech-stage:after{content:"";position:absolute;width:510px;height:510px;border:1px dashed rgba(242,232,216,.08);border-radius:50%;animation:orbitSlow 28s linear infinite reverse}@keyframes orbitSlow{to{transform:rotate(360deg)}}
+ .device{position:relative;width:390px;height:430px;transform-style:preserve-3d;transform:rotateX(5deg) rotateY(-12deg) rotateZ(-1deg);transition:transform 1.1s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 35px 48px rgba(0,0,0,.34));}
+.tech-stage[data-active="eeg"] .device{transform:rotateX(4deg) rotateY(-20deg) rotateZ(-1deg) scale(1.03)}
+.tech-stage[data-active="gsr"] .device{transform:rotateX(4deg) rotateY(17deg) rotateZ(1deg) scale(1.03)}
+.tech-stage[data-active="ml"] .device{transform:rotateX(-4deg) rotateY(-3deg) rotateZ(0) scale(1.06)}
+.tech-stage[data-active="trigger"] .device{transform:rotateX(7deg) rotateY(7deg) rotateZ(1deg) scale(1.03)}
+.wearable-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;}
+.wearable-art .part{transition:filter .7s ease,opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1);transform-box:fill-box;transform-origin:center;}
+.wearable-art .strap{fill:url(#strapGrad);stroke:rgba(242,232,216,.18);stroke-width:1.4;}
+.wearable-art .watch-case{fill:url(#watchGrad);stroke:rgba(242,232,216,.28);stroke-width:1.5;}
+.wearable-art .watch-screen{fill:url(#screenGrad);stroke:rgba(105,183,188,.42);stroke-width:1;}
+.wearable-art .screen-glow{fill:#69B7BC;opacity:.7;filter:url(#softGlow);}
+.wearable-art .glove-base{fill:url(#gloveGrad);stroke:rgba(105,183,188,.3);stroke-width:1.4;}
+.wearable-art .finger{fill:url(#fingerGrad);stroke:rgba(242,232,216,.16);stroke-width:1.2;}
+.wearable-art .sensor{fill:#07131F;stroke:#69B7BC;stroke-width:1.5;}
+.wearable-art .sensor-dot{fill:#B5E5E4;filter:url(#softGlow);}
+.wearable-art .eeg-patch{fill:url(#patchGrad);stroke:#69B7BC;stroke-width:1.5;}
+.wearable-art .eeg-contact{fill:#B5E5E4;}
+.wearable-art .connector{fill:none;stroke:#69B7BC;stroke-width:2;stroke-linecap:round;stroke-dasharray:3 7;opacity:.55;}
+.wearable-art .signal{fill:none;stroke:#B5E5E4;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.72;}
+.wearable-art .label{font:600 9px 'Helvetica Neue',Arial,sans-serif;letter-spacing:2px;fill:rgba(242,232,216,.58);}
+.tech-stage[data-active="eeg"] .eeg-part{transform:translateY(-5px) scale(1.08);}
+.tech-stage[data-active="gsr"] .gsr-part{transform:translateY(5px) scale(1.05);}
+.tech-stage[data-active="ml"] .ml-part{transform:scale(1.08);}
+.tech-stage[data-active="trigger"] .trigger-part{transform:translateY(-4px) scale(1.06);}
+.system-art{width:min(520px,100%);height:auto;overflow:visible}.system-line{fill:none;stroke:#69B7BC;stroke-opacity:.22;stroke-width:1;stroke-dasharray:4 7;animation:lineDrift 7s linear infinite}.system-orbit{transform-origin:260px 210px;animation:orbitSpin 18s linear infinite}.orbit-2{animation-duration:24s;animation-direction:reverse}.system-node{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s ease}.tech-stage[data-active="eeg"] .eeg-node,.tech-stage[data-active="gsr"] .gsr-node,.tech-stage[data-active="ml"] .ml-node,.tech-stage[data-active="trigger"] .trigger-node{transform:scale(1.12)}.tech-stage[data-active="eeg"] .eeg-node circle:first-child,.tech-stage[data-active="gsr"] .gsr-node circle:first-child,.tech-stage[data-active="ml"] .ml-node circle:first-child,.tech-stage[data-active="trigger"] .trigger-node circle:first-child{stroke-opacity:.72}.system-core{transform-origin:260px 210px}.tech-stage[data-active] .system-core{animation:corePulse 2.8s ease-in-out infinite}@keyframes orbitSpin{to{transform:rotate(360deg)}}@keyframes lineDrift{to{stroke-dashoffset:-44}}@keyframes corePulse{50%{transform:scale(1.035)}}
+.device-label{position:absolute;left:0;right:0;bottom:4px;text-align:center;color:rgba(242,232,216,.42);font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;}
+
+.tech-detail{position:absolute;left:50%;bottom:-3px;width:min(600px,92%);transform:translateX(-50%) translateY(22px);opacity:0;pointer-events:none;padding:18px 22px;border:1px solid rgba(242,232,216,.13);border-radius:22px;background:rgba(8,17,28,.68);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .55s ease,transform .7s cubic-bezier(.16,1,.3,1);text-align:center}.tech-detail.show{opacity:1;transform:translateX(-50%) translateY(0)}.tech-detail strong{display:block;font-size:1rem;font-weight:500}.tech-detail p{margin-top:6px;color:rgba(242,232,216,.54);font-size:.78rem;line-height:1.55}.tech-arrows{display:flex;justify-content:center;gap:8px;margin-top:22px}.tech-arrow{width:38px;height:38px;border-radius:50%;border:1px solid rgba(242,232,216,.16);background:rgba(242,232,216,.035);color:var(--cream);cursor:pointer;transition:transform .35s ease,background .35s ease,border-color .35s ease}.tech-arrow:hover{transform:translateY(-2px);background:rgba(105,183,188,.1);border-color:rgba(105,183,188,.5)}.tech-footnote{margin-top:55px;text-align:center;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,232,216,.28)}
+@media(max-width:900px){.tech-explorer{grid-template-columns:1fr;gap:25px}.tech-stage{grid-row:1;height:520px}.tech-rail{display:grid;grid-template-columns:1fr 1fr}.tech-rail.right{align-items:stretch}.tech-chip{width:100%}.deeper{padding-top:250px}.tech-detail{bottom:-5px}}@media(max-width:700px){.deeper{padding:215px 6vw 90px;min-height:1100px}.deeper-head h2{font-size:clamp(3.8rem,17vw,6rem)}.deeper-head p{font-size:.9rem}.tech-stage{height:455px}.tech-stage:before{width:300px;height:300px}.tech-stage:after{width:355px;height:355px}.device{transform:scale(.78) rotateX(8deg) rotateY(-16deg) rotateZ(-2deg)}.tech-stage[data-active="eeg"] .device{transform:scale(.82) rotateX(8deg) rotateY(-28deg) rotateZ(-2deg)}.tech-stage[data-active="gsr"] .device{transform:scale(.82) rotateX(4deg) rotateY(20deg) rotateZ(2deg)}.tech-stage[data-active="ml"] .device{transform:scale(.85) rotateX(-7deg) rotateY(-4deg)}.tech-stage[data-active="trigger"] .device{transform:scale(.82) rotateX(10deg) rotateY(4deg) rotateZ(2deg)}.tech-rail{grid-template-columns:1fr}.tech-chip{padding:15px 17px}.tech-detail{width:96%}.tech-footnote{margin-top:35px}}
+/* APP */
+/* APP */
+.app{background:#E9DDCA;overflow:hidden}.app-head{display:block;margin-bottom:58px}.app-head .section-title{max-width:none;width:100%;font-size:clamp(3rem,5.2vw,5.8rem)}.app-head p{display:none}.app-stage{height:650px;position:relative;max-width:1380px;margin:auto}.app-mock{position:absolute;width:260px;height:540px;border:9px solid var(--navy);border-radius:38px;background:var(--navy);box-shadow:0 28px 70px rgba(13,27,42,.18);overflow:hidden;cursor:pointer;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1),opacity .8s ease,box-shadow .8s cubic-bezier(.16,1,.3,1);will-change:transform,filter,opacity;transform-origin:center bottom}.app-mock:after{content:"";position:absolute;left:50%;top:7px;transform:translateX(-50%);width:72px;height:19px;background:var(--navy);border-radius:20px;z-index:5}.app-mock .screen{height:100%;padding:52px 22px 24px;background:linear-gradient(160deg,#143B5A,#0D1B2A);color:var(--cream);position:relative;overflow:hidden}.app-mock .screen:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:80px;background:radial-gradient(circle,rgba(105,183,188,.26),transparent 68%)}.mock-one{left:0;top:70px;transform:rotate(-8deg);z-index:1}.mock-two{left:19%;top:30px;transform:rotate(-4deg);z-index:2}.mock-three{left:38%;top:0;transform:rotate(0deg);z-index:4}.mock-four{left:57%;top:30px;transform:rotate(4deg);z-index:2}.mock-five{left:76%;top:70px;transform:rotate(8deg);z-index:1}.app-mock:hover,.app-mock.active{transform:translate3d(0,-42px,0) rotate(0deg) scale(1.075)!important;z-index:20;box-shadow:0 42px 95px rgba(13,27,42,.32)}.app-stage:has(.app-mock:hover) .app-mock:not(:hover){filter:blur(3px);opacity:.42;transform:translate3d(0,18px,0) scale(.91)}.screen-kicker{font-size:.58rem;text-transform:uppercase;letter-spacing:.17em;color:rgba(242,232,216,.5)}.screen-title{font-size:1.55rem;line-height:1.02;letter-spacing:-.05em;margin-top:12px}.screen-number{font-size:4.5rem;line-height:.9;letter-spacing:-.08em;color:#9ED3D3;margin-top:40px}.screen-line{height:100px;margin-top:25px;position:relative}.screen-line:before{content:"";position:absolute;left:0;right:0;top:48px;height:1px;background:rgba(242,232,216,.12)}.screen-line:after{content:"";position:absolute;left:0;top:45px;width:100%;height:7px;background:linear-gradient(90deg,transparent 0 10%,#69B7BC 22%,transparent 39%,#69B7BC 54%,transparent 72%,#69B7BC 86%,transparent);clip-path:polygon(0 50%,10% 45%,18% 55%,27% 30%,35% 58%,48% 38%,59% 54%,71% 22%,80% 51%,91% 35%,100% 50%,100% 65%,0 65%);animation:appWave 3s ease-in-out infinite}@keyframes appWave{50%{transform:translateX(5px);opacity:.7}}.screen-card{margin-top:24px;padding:14px;border:1px solid rgba(242,232,216,.1);background:rgba(242,232,216,.045);border-radius:15px;font-size:.7rem;color:rgba(242,232,216,.72)}.screen-dots{display:flex;gap:7px;margin-top:22px}.screen-dots i{width:7px;height:7px;border-radius:50%;background:#69B7BC;opacity:.7}.app-description{min-height:92px;text-align:center;margin:10px auto 0;max-width:600px}.app-description h3{font-size:1.2rem;color:var(--navy);margin-bottom:8px}.app-description p{color:var(--ink-soft);line-height:1.6}.app-hint{text-align:center;margin-top:18px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(42,33,24,.45)}
+.app-mock img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#000}
+/* WHY */
+.why{background:var(--cream);overflow:hidden}.why-header{max-width:none;margin:0 auto 48px;text-align:center}.why-header .section-title{font-size:clamp(1.35rem,2.15vw,2.15rem);line-height:1.15;letter-spacing:-.035em;white-space:nowrap;max-width:none}.why-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--cream-line);border-bottom:1px solid var(--cream-line)}.why-item{padding:44px 32px 50px;border-right:1px solid var(--cream-line);position:relative;overflow:hidden;transition:background .35s,transform .35s}.why-item:last-child{border-right:0}.why-item:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-100px;top:-100px;background:rgba(61,139,154,.1);transition:transform .5s}.why-item:hover{background:rgba(255,255,255,.2);transform:translateY(-8px)}.why-item:hover:before{transform:scale(2.2)}.why-num{font-size:.7rem;letter-spacing:.15em;color:var(--blue)}.why-item h3{font-size:1.5rem;letter-spacing:-.03em;margin:75px 0 15px;color:var(--navy)}.why-item p{line-height:1.7;color:var(--ink-soft);max-width:300px}
+/* FAQ */
+.faq{background:var(--navy);color:var(--cream)}.faq-head{display:block;margin-bottom:60px}.faq .section-title{color:var(--cream);max-width:none}.faq-head p{display:none}.faq-list{border-top:1px solid rgba(242,232,216,.17);max-width:none;width:100%}.faq-item{border-bottom:1px solid rgba(242,232,216,.17)}.faq-question{width:100%;border:0;background:none;color:var(--cream);display:flex;justify-content:space-between;align-items:center;text-align:left;padding:29px 0;font:inherit;font-size:clamp(1.1rem,2vw,1.55rem);letter-spacing:-.02em;cursor:pointer}.faq-plus{font-size:1.8rem;font-weight:300;color:#69B7BC;transition:transform .5s cubic-bezier(.16,1,.3,1)}.faq-answer{max-height:0;overflow:hidden;transition:max-height .6s cubic-bezier(.16,1,.3,1)}.faq-answer p{color:rgba(242,232,216,.58);line-height:1.75;max-width:900px;padding:0 0 28px;opacity:0;transform:translateY(-8px);transition:opacity .35s ease .05s,transform .6s cubic-bezier(.16,1,.3,1)}.faq-item.open .faq-answer p{opacity:1;transform:translateY(0)}.faq-item.open .faq-plus{transform:rotate(45deg)}
+/* FOOTER */
+footer{padding:38px 8vw;background:var(--cream);display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--cream-line)}.footer-brand{font-size:1rem;font-weight:650;color:var(--navy)}.footer-note{font-size:.7rem;color:var(--ink-soft);margin-top:4px}.footer-links{display:flex;gap:25px}.footer-links a{font-size:.72rem;color:var(--ink-soft);text-decoration:none}.footer-links a:hover{color:var(--navy)}
+@media(max-width:950px){.nav-links{gap:14px}.overview-grid{grid-template-columns:1fr}.overview-art{height:330px}.app-stage{height:520px}.app-mock{width:230px;height:455px}.mock-one{left:0}.mock-two{left:20%}.mock-three{left:40%}.mock-four{left:60%}.mock-five{left:80%}.why-header .section-title{white-space:normal}.why-grid{grid-template-columns:1fr}.why-item{border-right:0;border-bottom:1px solid var(--cream-line)}.why-item:last-child{border-bottom:0}.faq-head{display:block}.faq-head p{margin-top:20px}}
+@media(max-width:700px){nav{height:70px;padding:20px 22px}.nav-links{display:none}.product-top{height:calc(100vh - 70px);min-height:600px;padding:10px 14px 18px}.top-placeholder{border-radius:25px}.section{padding:88px 7vw}.section-title{font-size:clamp(2.7rem,12vw,4.5rem)}.overview-art{height:290px}.overview-ring{width:240px;height:240px;right:4%;top:20px}.overview-core{right:24%;top:80px;width:115px;height:115px}.app-head{display:block}.app-stage{height:820px;display:flex;align-items:center;justify-content:center}.app-mock{position:absolute;width:190px;height:390px}.mock-one{left:0;top:85px}.mock-two{left:16%;top:30px}.mock-three{left:32%;top:0}.mock-four{left:48%;top:30px}.mock-five{left:64%;top:85px}.app-stage:has(.app-mock:hover) .app-mock:not(:hover){transform:translate3d(0,12px,0) scale(.9)}.app-mock:hover,.app-mock.active{transform:translate3d(0,-25px,0) scale(1.04)!important}.screen-number{font-size:3.6rem}.why-item h3{margin-top:45px}.faq-question{padding:23px 0}footer{padding:32px 7vw;display:block}.footer-links{margin-top:18px;flex-wrap:wrap}}
+
+@media(max-width:700px){.water-transition{height:170px}.device{transform:scale(.72) rotateX(5deg) rotateY(-12deg) rotateZ(-1deg)}.tech-stage[data-active="eeg"] .device{transform:scale(.76) rotateX(4deg) rotateY(-20deg) rotateZ(-1deg)}.tech-stage[data-active="gsr"] .device{transform:scale(.76) rotateX(4deg) rotateY(17deg) rotateZ(1deg)}.tech-stage[data-active="ml"] .device{transform:scale(.78) rotateX(-4deg) rotateY(-3deg)}.tech-stage[data-active="trigger"] .device{transform:scale(.76) rotateX(7deg) rotateY(7deg) rotateZ(1deg)}}
+
+/* APP MOCKUPS: slightly smaller on desktop so phones + description fit on screen */
+@media(min-width:951px){
+.section.app{padding-top:76px;padding-bottom:64px}
+.app-head{margin-bottom:30px}
+.app-head .section-title{font-size:clamp(2.4rem,4vw,4rem)}
+.app-stage{height:470px}
+.app-mock{width:200px;height:416px;border-width:8px;border-radius:34px}
+.mock-one{left:calc(50% - 100px - 34%);top:52px}
+.mock-two{left:calc(50% - 100px - 17%);top:22px}
+.mock-three{left:calc(50% - 100px);top:0}
+.mock-four{left:calc(50% - 100px + 17%);top:22px}
+.mock-five{left:calc(50% - 100px + 34%);top:52px}
+.app-mock:hover,.app-mock.active{transform:translate3d(0,-26px,0) rotate(0deg) scale(1.07)!important}
+.app-description{min-height:84px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="remaura.html" class="logo"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2 12C2 12 6 6 13 6C18 6 22 9 22 12C22 15 18 18 13 18C6 18 2 12 2 12Z" stroke="#0D1B2A" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 12L24 9V15L22 12Z" fill="#0D1B2A"/><circle cx="7.5" cy="11" r="1" fill="#0D1B2A"/></svg>REMaura</a>
+<ul class="nav-links"><li><a href="remaura.html">Home</a></li><li><a href="our-product.html" class="active">Our Product</a></li><li><a href="impact.html">Impact & Recognition</a></li><li><a href="research.html">Research</a></li><li><a href="about.html">About</a></li><li><a href="media.html">Media</a></li><li><a href="contact.html">Contact</a></li></ul>
+</nav>
+<main>
+<section class="product-top" id="dayNightStory">
+  <div class="daynight-story" id="dayNightScene">
+    <div class="daynight-scene">
+      <div class="day-fallback"></div>
+      <div class="night-fallback"></div>
+      <video class="daynight-video day-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="https://videos.pexels.com/video-files/856204/856204-uhd_3840_2160_25fps.mp4" type="video/mp4">
+      </video>
+      <video class="daynight-video night-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="https://videos.pexels.com/video-files/32506017/13861364_3840_2160_30fps.mp4" type="video/mp4">
+      </video>
+      <div class="scene-glow"></div>
+      <div class="scene-grain"></div>
+    </div>
+
+    <div class="story-scroll-note">Scroll to move through the day</div>
+
+    <div class="scene-content">
+      <div class="scene-copy day-copy">
+        <div class="scene-kicker">A day with REMaura</div>
+        <h1 class="scene-title">Stay aware.<br><em>When it matters.</em></h1>
+        <p class="scene-body">Throughout the day, REMaura is designed to notice changes in your alertness and step in before a microsleep becomes a dangerous moment.</p>
+      </div>
+      <div class="scene-copy night-copy">
+        <div class="scene-kicker">And when the day ends</div>
+        <h1 class="scene-title">Let the day<br><em>slow down.</em></h1>
+        <p class="scene-body">At night, the experience shifts with you. REMaura is designed to track your sleep, so one wearable can stay useful from the first moments you wake to the hours you rest.</p>
+      </div>
+    </div>
+
+    <div class="scene-panel day-panel">
+      <div class="scene-panel-label">Daytime awareness</div>
+      <strong>Sense → understand → respond.</strong>
+      <p>Personalized signals help REMaura recognize when your alertness begins to change.</p>
+    </div>
+    <div class="scene-panel night-panel">
+      <div class="scene-panel-label">Nighttime tracking</div>
+      <strong>Same system. Different rhythm.</strong>
+      <p>Track nighttime sleep patterns and carry your experience into the next day.</p>
+    </div>
+
+    <div class="story-progress" aria-hidden="true"><span id="storyProgress"></span></div>
+    <div class="story-pill" role="group" aria-label="Choose day or night">
+      <button class="story-toggle active" type="button" data-mode="day" aria-pressed="true">☀ Day</button>
+      <button class="story-toggle" type="button" data-mode="night" aria-pressed="false">☾ Night</button>
+    </div>
+  </div>
+</section>
+
+<section class="section overview"><div class="overview-grid"><div class="overview-copy reveal"><div class="eyebrow">A high-level look</div><h1 class="section-title">Awareness you can wear, built for the moments sleep can't interrupt.</h1><p>REMaura is a wearable system designed to recognize changes in alertness during the day and respond before a microsleep becomes a dangerous moment. It brings together personalized sensing, a companion app, and subtle interventions in one system designed around the person wearing it.</p></div><div class="overview-art reveal" aria-hidden="true"><div class="overview-ring"></div><div class="overview-core"><div class="overview-pulse"></div></div><div class="overview-label">personalized alertness system</div></div></div></section>
+
+<section class="deeper" id="deeperLook"><div class="water-transition" aria-hidden="true"><canvas id="waterCanvas"></canvas></div><div class="deeper-head reveal"><div class="eyebrow">A closer look</div><h2>Go <em>deeper.</em></h2><p>Under the surface, REMaura brings several pieces together into one personalized alertness system. Explore what each part does — and how they work together.</p></div><div class="tech-explorer"><div class="tech-rail"><button class="tech-chip active" type="button" data-tech="eeg"><span class="chip-index">01 / Sensing</span><strong>EEG</strong><span>Behind-the-ear brain activity sensing designed to recognize changes in alertness.</span></button><button class="tech-chip" type="button" data-tech="gsr"><span class="chip-index">02 / Sensing</span><strong>GSR</strong><span>Skin conductance adds another physiological signal to the picture of alertness.</span></button></div><div class="tech-stage" id="techStage" data-active="eeg"><div class="device" aria-label="Interactive REMaura wearable system visualization"><svg class="wearable-art system-art" viewBox="0 0 520 430" role="img" aria-label="Stylized REMaura sensing system"><defs><radialGradient id="coreGlow"><stop offset="0" stop-color="#69B7BC" stop-opacity=".5"/><stop offset="1" stop-color="#69B7BC" stop-opacity="0"/></radialGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315F78"/><stop offset=".55" stop-color="#153D56"/><stop offset="1" stop-color="#071522"/></linearGradient><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><circle cx="260" cy="210" r="170" fill="url(#coreGlow)"/><circle class="system-orbit" cx="260" cy="210" r="142" fill="none" stroke="#69B7BC" stroke-opacity=".18"/><circle class="system-orbit orbit-2" cx="260" cy="210" r="108" fill="none" stroke="#7FB3E0" stroke-opacity=".14"/><path class="system-line" d="M260 210 C210 155 142 118 78 103"/><path class="system-line" d="M260 210 C190 255 123 294 73 325"/><path class="system-line" d="M260 210 C337 162 401 119 452 100"/><path class="system-line" d="M260 210 C339 259 403 300 453 327"/><g class="system-core"><circle cx="260" cy="210" r="58" fill="#0A1A28" stroke="#69B7BC" stroke-opacity=".55" stroke-width="1.5"/><circle cx="260" cy="210" r="45" fill="none" stroke="#3E76A8" stroke-opacity=".4"/><path d="M233 211 C243 198 249 223 258 208 S274 193 286 210" fill="none" stroke="#9DD7D8" stroke-width="2"/><text x="260" y="244" text-anchor="middle" fill="#F2E8D8" font-size="10" letter-spacing="2">REMAURA</text></g><g class="system-node eeg-node"><circle cx="78" cy="103" r="38" fill="#0B1825" stroke="#69B7BC" stroke-opacity=".3"/><rect x="53" y="86" width="50" height="34" rx="11" fill="url(#glass)"/><circle cx="69" cy="103" r="3" fill="#9DD7D8" filter="url(#glow)"/><circle cx="87" cy="103" r="3" fill="#9DD7D8" filter="url(#glow)"/><text x="78" y="154" text-anchor="middle" fill="#F2E8D8" font-size="10" letter-spacing="1.8">EEG PATCH</text></g><g class="system-node gsr-node"><circle cx="73" cy="325" r="38" fill="#0B1825" stroke="#69B7BC" stroke-opacity=".3"/><path d="M51 316 C57 302 67 302 72 315 C77 328 87 328 94 314 L96 336 L50 336Z" fill="url(#glass)"/><circle cx="65" cy="320" r="3" fill="#9DD7D8"/><circle cx="81" cy="320" r="3" fill="#9DD7D8"/><text x="73" y="375" text-anchor="middle" fill="#F2E8D8" font-size="10" letter-spacing="1.8">GSR</text></g><g class="system-node ml-node"><circle cx="452" cy="100" r="38" fill="#0B1825" stroke="#69B7BC" stroke-opacity=".3"/><circle cx="452" cy="100" r="18" fill="none" stroke="#7FB3E0" stroke-width="1.5"/><circle cx="452" cy="100" r="5" fill="#69B7BC" filter="url(#glow)"/><path d="M428 100 H476 M452 76 V124" stroke="#69B7BC" stroke-opacity=".35"/><text x="452" y="151" text-anchor="middle" fill="#F2E8D8" font-size="10" letter-spacing="1.8">PERSONAL ML</text></g><g class="system-node trigger-node"><circle cx="453" cy="327" r="38" fill="#0B1825" stroke="#69B7BC" stroke-opacity=".3"/><rect x="432" y="306" width="42" height="42" rx="12" fill="url(#glass)"/><path d="M442 327 H464 M453 316 V338" stroke="#9DD7D8" stroke-width="2"/><text x="453" y="378" text-anchor="middle" fill="#F2E8D8" font-size="10" letter-spacing="1.8">INTERVENTION</text></g></svg><div class="device-label">The system, working together</div></div><div class="tech-detail show" id="techDetail"><strong id="techDetailTitle">EEG · Behind-the-ear sensing</strong><p id="techDetailText">Brain activity is one of the signals REMaura uses to recognize changing alertness.</p></div></div><div class="tech-rail right"><button class="tech-chip" type="button" data-tech="ml"><span class="chip-index">03 / Intelligence</span><strong>Personalized ML</strong><span>A personal baseline helps the system interpret signals around what “awake” looks like for you.</span></button><button class="tech-chip" type="button" data-tech="trigger"><span class="chip-index">04 / Response</span><strong>Interventions</strong><span>When a microsleep is detected, haptics, cooling, or notifications can step in.</span></button></div></div><div class="tech-arrows" aria-label="Explore REMaura technology"><button class="tech-arrow" type="button" id="techPrev" aria-label="Previous technology">←</button><button class="tech-arrow" type="button" id="techNext" aria-label="Next technology">→</button></div><div class="tech-footnote">Tap a layer to explore the system</div></section>
+
+<section class="section app"><div class="app-head reveal"><div><div class="eyebrow">The companion app</div><h2 class="section-title">Your alertness, translated into something you can understand.</h2></div></div><div class="app-stage" id="appStage">
+<div class="app-mock mock-one" data-title="Microsleep tracking" data-desc="See your total attacks, average duration, and a severity index at a glance, plus an eight-month history to spot trends over time."><img src="assets/app_microsleep_monitor.png" alt="Microsleep Monitor screen showing total attacks, average duration, severity index and attack history"></div>
+<div class="app-mock mock-two" data-title="Overnight sleep monitoring" data-desc="Follow your alpha wave activity and a breakdown of REM, deep, and light sleep across the night."><img src="assets/app_sleep_monitor.png" alt="Sleep Monitor screen showing alpha wave activity and sleep stages distribution"></div>
+<div class="app-mock mock-three" data-title="Heart rate and stress" data-desc="Check your current heart rate and stress level, with a trend chart showing how they shift over the last hour."><img src="assets/app_heart_rate.png" alt="Heart Rate Monitor screen showing current heart rate, stress level and a trend chart"></div>
+<div class="app-mock mock-four" data-title="AI insights" data-desc="Weekly trends in sleep latency and microsleep frequency, plus suggestions for improving how you wake up."><img src="assets/app_ai_insights.png" alt="AI Insights screen showing key trends and a weekly sleep and microsleep pattern chart"></div>
+<div class="app-mock mock-five" data-title="Customize your triggers" data-desc="Choose how REMaura steps in, turn on silent mode, and tune sensitivity so interventions fit your day."><img src="assets/app_trigger_settings.png" alt="Triggers Settings screen for configuring trigger type, silent mode and sensitivity"></div>
+</div><div class="app-description" id="appDescription"><h3>Microsleep tracking</h3><p>See your total attacks, average duration, and a severity index at a glance, plus an eight-month history to spot trends over time.</p></div></section>
+
+<section class="section why"><div class="why-header reveal"><div class="eyebrow">Why choose REMaura</div><h2 class="section-title">Built around the moments existing solutions don't fully cover.</h2></div><div class="why-grid"><article class="why-item reveal"><div class="why-num">01 / PERSONAL</div><h3>It learns your awake state.</h3><p>Instead of assuming everyone looks the same when alert, REMaura is designed around a personalized baseline.</p></article><article class="why-item reveal"><div class="why-num">02 / REAL-TIME</div><h3>It is built for daytime.</h3><p>Most sleep tracking looks backward at nighttime sleep. REMaura is designed to recognize changes while life is happening.</p></article><article class="why-item reveal"><div class="why-num">03 / SUBTLE</div><h3>It responds without taking over.</h3><p>When a microsleep is detected, users can choose from haptics, cooling, or notifications designed to be subtle and customizable.</p></article></div></section>
+
+<section class="section faq"><div class="faq-head reveal"><div><div class="eyebrow">Questions, answered</div><h2 class="section-title">Before you go any deeper.</h2></div><p>A few of the questions we hear most often about how REMaura fits into real life.</p></div><div class="faq-list">
+<div class="faq-item"><button class="faq-question">How is REMaura different from sleep trackers?<span class="faq-plus">+</span></button><div class="faq-answer"><p>Most sleep trackers analyze nighttime sleep after it happens. REMaura detects sleep during the day and in real time.</p></div></div>
+<div class="faq-item"><button class="faq-question">How does REMaura handle my data and privacy?<span class="faq-plus">+</span></button><div class="faq-answer"><p>REMaura is designed with privacy-first principles. All data is encrypted and stored securely, and users retain full control of what data is shared. Data is never sold. Any data used for research or algorithm improvement is anonymized and only shared with explicit opt-in consent, in alignment with HIPAA-informed best practices.</p></div></div>
+<div class="faq-item"><button class="faq-question">Can REMaura be used while driving or working?<span class="faq-plus">+</span></button><div class="faq-answer"><p>Yes! REMaura is specifically designed for daytime use during real world activities. Its interventions are subtle and customizable, allowing users to stay alert without distractions.</p></div></div>
+<div class="faq-item"><button class="faq-question">What kind of trigger options are available?<span class="faq-plus">+</span></button><div class="faq-answer"><p>If REMaura detects a microsleep, it alerts the user in one of three ways: haptics, cooling, or notifications. They are subtle yet effective, and won't cause disruptions to anyone else. These triggers received the most positive feedback from our survey respondents.</p></div></div>
+<div class="faq-item"><button class="faq-question">What does the companion app help me see?<span class="faq-plus">+</span></button><div class="faq-answer"><p>The companion app is designed to turn REMaura's sensing into an understandable picture of your alertness, patterns, logs, and personalized insights.</p></div></div>
+<div class="faq-item"><button class="faq-question">Who is REMaura designed for?<span class="faq-plus">+</span></button><div class="faq-answer"><p>REMaura is being designed for people who experience excessive daytime sleepiness and want a real-time way to recognize changes in alertness and respond to them.</p></div></div>
+</div></section>
+</main>
+<footer><div><div class="footer-brand">REMaura</div><div class="footer-note">Awareness You Can Wear</div></div><div class="footer-links"><a href="our-product.html">Product</a><a href="impact.html">Impact</a><a href="research.html">Research</a><a href="media.html">Media</a><a href="contact.html">Contact</a></div></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const mocks=[...document.querySelectorAll('.app-mock')],desc=document.getElementById('appDescription');mocks.forEach(m=>{m.addEventListener('mouseenter',()=>{desc.innerHTML='<h3>'+m.dataset.title+'</h3><p>'+m.dataset.desc+'</p>'});m.addEventListener('focus',()=>{desc.innerHTML='<h3>'+m.dataset.title+'</h3><p>'+m.dataset.desc+'</p>'})});
+const appStage=document.getElementById('appStage');appStage.addEventListener('mouseleave',()=>{desc.innerHTML='<h3>Microsleep tracking</h3><p>See your total attacks, average duration, and a severity index at a glance, plus an eight-month history to spot trends over time.</p>'});
+
+/* Day / night story: manual toggle only — no scroll listener. */
+const story=document.getElementById('dayNightScene');
+const toggles=[...document.querySelectorAll('.story-toggle')];
+function setStoryMode(mode){story.classList.toggle('night',mode==='night');toggles.forEach(t=>{const active=t.dataset.mode===mode;t.classList.toggle('active',active);t.setAttribute('aria-pressed',active)})}
+toggles.forEach(t=>t.addEventListener('click',()=>setStoryMode(t.dataset.mode)));
+setStoryMode('day');
+
+
+const dayVideo=document.querySelector('.day-video'),nightVideo=document.querySelector('.night-video');[dayVideo,nightVideo].forEach(v=>v&&v.addEventListener('error',()=>v.style.display='none'));
+
+const techData={eeg:{title:'EEG · Behind-the-ear sensing',text:'Brain activity is one of the signals REMaura uses to recognize changing alertness, helping the system look for the transition toward a microsleep.'},gsr:{title:'GSR · Skin conductance',text:'A half-glove captures skin conductance as another physiological signal, adding context to the alertness picture.'},ml:{title:'Personalized ML · Your baseline',text:'REMaura is designed to learn what your awake state looks like, then interpret incoming signals against that personal baseline.'},trigger:{title:'Interventions · A subtle response',text:'When the system detects a microsleep, users can choose haptics, cooling, or notifications as the response.'}};
+const techStage=document.getElementById('techStage'),techDetail=document.getElementById('techDetail'),techDetailTitle=document.getElementById('techDetailTitle'),techDetailText=document.getElementById('techDetailText'),techButtons=[...document.querySelectorAll('.tech-chip')],techOrder=['eeg','gsr','ml','trigger'];
+let techIndex=0;
+function selectTech(key){const data=techData[key];if(!data)return;techIndex=techOrder.indexOf(key);techStage.dataset.active=key;techButtons.forEach(btn=>btn.classList.toggle('active',btn.dataset.tech===key));techDetail.classList.remove('show');setTimeout(()=>{techDetailTitle.textContent=data.title;techDetailText.textContent=data.text;techDetail.classList.add('show')},120)}
+techButtons.forEach(btn=>btn.addEventListener('click',()=>selectTech(btn.dataset.tech)));
+document.getElementById('techPrev').addEventListener('click',()=>{techIndex=(techIndex-1+techOrder.length)%techOrder.length;selectTech(techOrder[techIndex])});
+document.getElementById('techNext').addEventListener('click',()=>{techIndex=(techIndex+1)%techOrder.length;selectTech(techOrder[techIndex])});
+
+document.querySelectorAll('.faq-question').forEach(btn=>btn.addEventListener('click',()=>{const item=btn.parentElement,answer=item.querySelector('.faq-answer');const opening=!item.classList.contains('open');item.classList.toggle('open',opening);if(opening){answer.style.maxHeight=answer.scrollHeight+'px'}else{answer.style.maxHeight='0px'}}));
+
+/* Ocean surface transition */
+(()=>{
+const box=document.querySelector('.water-transition'),cv=document.getElementById('waterCanvas'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(devicePixelRatio||1,2);
+let W=0,H=0,T=0,last=performance.now(),run=true,hh=0,spray=[];
+
+const L=[
+ {base:.40,amp:.055,sp:.18,k:1.6,ph:0,c0:'rgba(105,183,188,.22)',c1:'rgba(27,58,92,.60)',foam:0},
+ {base:.49,amp:.065,sp:-.26,k:2.0,ph:2,c0:'rgba(62,118,168,.50)',c1:'rgba(18,48,80,.90)',foam:.3},
+ {base:.58,amp:.07,sp:.34,k:1.8,ph:4,c0:'#1B4466',c1:'#0D1B2A',foam:.5},
+ {base:.68,amp:.06,sp:-.42,k:2.4,ph:1,c0:'#12304A',c1:'#0D1B2A',foam:.7}
+];
+
+function size(){W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);if(reduce)draw(0)}
+
+// choppy, peaked waves; swell grows toward the left/right screen edges
+function yAt(l,u,t){
+  const e=1+.25*Math.pow(Math.abs(2*u-1),3);
+  const a=u*l.k*6.2832+t*l.sp+l.ph;
+  const h=Math.sin(a)*.6+Math.sin(a*1.7+t*.3)*.2+Math.pow(Math.abs(Math.sin(a*.5+t*.15)),2.4)*.3;
+  hh=h;
+  const surge=.85+.15*Math.sin(t*.25+l.ph*1.3); // slow lapping in and out
+  return Math.max(4,l.base*H-l.amp*H*e*surge*h);
+}
+
+function draw(dt){
+  cx.clearRect(0,0,W,H);
+  for(const l of L){
+    const p=[];
+    for(let x=0;x<=W+6;x+=6){const y=yAt(l,Math.min(x/W,1),T);p.push(x,y,hh)}
+    cx.beginPath();cx.moveTo(0,H);
+    for(let i=0;i<p.length;i+=3)cx.lineTo(p[i],p[i+1]);
+    cx.lineTo(W,H);cx.closePath();
+    const g=cx.createLinearGradient(0,H*(l.base-l.amp*1.6),0,H);
+    g.addColorStop(0,l.c0);g.addColorStop(1,l.c1);
+    cx.fillStyle=g;cx.fill();
+    if(l.foam){
+      cx.beginPath();
+      for(let i=0;i<p.length;i+=3)i?cx.lineTo(p[i],p[i+1]):cx.moveTo(p[i],p[i+1]);
+      cx.strokeStyle='rgba(236,246,244,'+(.14+l.foam*.3)+')';cx.lineWidth=1+l.foam*1.1;
+      cx.shadowColor='rgba(236,246,244,.7)';cx.shadowBlur=8*l.foam;cx.stroke();cx.shadowBlur=0;
+      if(l.foam>.5)for(let i=0;i<p.length;i+=3){ // whitecaps on the tallest crests
+        if(p[i+2]>.8){cx.fillStyle='rgba(240,250,248,'+Math.min(.6,(p[i+2]-.75)*1.2)+')';
+          cx.beginPath();cx.arc(p[i],p[i+1]+1,.8+(p[i+2]-.75)*1.6,0,6.28);cx.fill()}
+      }
+    }
+  }
+  // spray where the water hits the screen edges
+  if(!reduce&&dt&&Math.random()<dt*3){
+    const left=Math.random()<.5,u=left?Math.random()*.05:1-Math.random()*.05;
+    spray.push({x:u*W,y:yAt(L[3],u,T)-2,vx:(left?1:-1)*(10+Math.random()*40),vy:-(40+Math.random()*70),life:0,max:.8+Math.random()*.6,r:.8+Math.random()*1.6});
+  }
+  for(let i=spray.length-1;i>=0;i--){
+    const s=spray[i];s.life+=dt;s.vy+=220*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;
+    if(s.life>s.max||s.y>H){spray.splice(i,1);continue}
+    cx.fillStyle='rgba(240,250,248,'+(.8*(1-s.life/s.max)).toFixed(3)+')';
+    cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill();
+  }
+}
+
+function frame(now){
+  if(!run)return;
+  const dt=Math.min((now-last)/1000,.05);last=now;T+=dt;draw(dt);
+  if(!reduce)requestAnimationFrame(frame);
+}
+
+new ResizeObserver(size).observe(box);
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run&&!reduce){run=true;last=performance.now();requestAnimationFrame(frame)}run=v||reduce}).observe(box);
+size();requestAnimationFrame(frame);
+
+})();
+</script>
+</body></html>
